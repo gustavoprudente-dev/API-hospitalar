@@ -1,0 +1,3 @@
+/* Cadastro de paciente. Depende de theme.css, carregado antes deste arquivo.
+   Sem overrides: o azul já é o --accent-page padrão do tema. Só a tela de
+   exclusão troca a cor, por ser a única ação irreversível. */

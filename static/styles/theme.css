@@ -1,0 +1,348 @@
+/* ==========================================================================
+   theme.css — base compartilhada por todas as páginas.
+   Design system monocromático (preto/branco/cinza) com um único acento de
+   cor — azul — inspirado na estética do Instagram: fundo preto puro,
+   superfícies quase pretas, bordas finas e discretas, tipografia limpa.
+   A exceção é o vermelho, reservado só para exclusão e erro — sinalização
+   de perigo é convenção de segurança, não "mais uma cor" do sistema.
+   Cada página carrega este arquivo ANTES do seu próprio, e o arquivo da
+   página traz só o que é exclusivo dela.
+   ========================================================================== */
+
+:root {
+    /* Superfícies, do fundo da página para a frente. Preto de verdade — não
+       cinza-azulado — como o modo escuro do Instagram. */
+    --bg: #000000;
+    --surface: #0a0a0a;
+    --surface-2: #121212;
+    --surface-3: #1c1c1c;
+    --border: #262626;
+    --border-strong: #363636;
+
+    /* Texto */
+    --text: #fafafa;
+    --text-muted: #a8a8a8;
+    --text-faint: #6b6b6b;
+
+    /* Único acento de cor do sistema. */
+    --accent: #0095f6;
+    --accent-hover: #1a8cd8;
+    --accent-soft: rgba(0, 149, 246, 0.14);
+    --accent-contrast: #ffffff;
+
+    /* Reservado para exclusão e erro — nunca decoração. */
+    --danger: #ed4956;
+    --danger-soft: rgba(237, 73, 86, 0.14);
+
+    /* Cor de destaque da página. createPatient/updatePatient/getPatient usam
+       o azul padrão; deletePatient sobrescreve para --danger no seu arquivo. */
+    --accent-page: var(--accent);
+    --accent-page-soft: var(--accent-soft);
+
+    --radius: 16px;
+    --radius-sm: 8px;
+
+    --shadow: 0 20px 44px -28px rgba(0, 0, 0, 0.9);
+    --shadow-hover: 0 26px 52px -24px rgba(0, 0, 0, 0.95);
+
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+    /* A Inter vem do Google Fonts; sem internet o navegador cai direto para a
+       fonte de sistema, com métricas próximas, evitando um salto de layout. */
+    --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI Variable Text',
+            'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font);
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* justify-content: center faria o conteúdo alto ser cortado pelo topo em
+       telas baixas, sem possibilidade de rolagem. O alinhamento é ao topo. */
+    justify-content: flex-start;
+    padding: clamp(24px, 5vh, 56px) 20px;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ------------------------------------------------------------- animações */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes shake {
+    10%, 90% { transform: translateX(-1px); }
+    20%, 80% { transform: translateX(2px); }
+    30%, 50%, 70% { transform: translateX(-4px); }
+    40%, 60% { transform: translateX(4px); }
+}
+
+/* --------------------------------------------------------------- containers */
+
+.form-container,
+.container {
+    width: 100%;
+    max-width: 520px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px 32px;
+    box-shadow: var(--shadow);
+    animation: fadeInUp 0.5s var(--ease) both;
+}
+
+/* ---------------------------------------------------------------- tipografia */
+
+h1,
+h2 {
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.title-icon {
+    display: inline-flex;
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+    color: var(--accent-page);
+}
+
+.title-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.form-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 26px;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    font-weight: 500;
+    margin-bottom: 22px;
+    border-radius: 6px;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.back-link:hover {
+    color: var(--text);
+    transform: translateX(-2px);
+}
+
+/* ------------------------------------------------------------------ campos */
+
+.form-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    animation: fadeIn 0.45s var(--ease) both;
+}
+
+form .form-group:nth-child(2) { animation-delay: 0.05s; }
+form .form-group:nth-child(3) { animation-delay: 0.1s; }
+form .form-group:nth-child(4) { animation-delay: 0.15s; }
+form .form-group:nth-child(5) { animation-delay: 0.2s; }
+form .form-group:nth-child(6) { animation-delay: 0.25s; }
+
+.form-group label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text);
+    background-color: var(--surface-2);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    outline: none;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 96px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--text-faint);
+}
+
+.form-group input:hover,
+.form-group textarea:hover {
+    border-color: var(--border-strong);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--accent-page);
+    background-color: var(--surface-3);
+    box-shadow: 0 0 0 3.5px var(--accent-page-soft);
+}
+
+/* O seletor nativo de data vem escuro para combinar com o restante do tema. */
+.form-group input[type="date"] {
+    color-scheme: dark;
+}
+
+/* Erro por campo, preenchido pelo forms.js */
+.form-group.invalid input,
+.form-group.invalid textarea {
+    border-color: var(--danger);
+    animation: shake 0.4s ease;
+}
+
+.form-group.invalid input:focus,
+.form-group.invalid textarea:focus {
+    box-shadow: 0 0 0 3.5px var(--danger-soft);
+}
+
+.field-error {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--danger);
+    display: none;
+}
+
+.form-group.invalid .field-error {
+    display: block;
+}
+
+/* ------------------------------------------------------------------ botões */
+
+.btn-submit,
+.btn-back {
+    display: block;
+    width: 100%;
+    text-align: center;
+    text-decoration: none;
+    padding: 14px;
+    background-color: var(--accent-page);
+    color: var(--accent-contrast);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: filter 0.18s ease, transform 0.12s ease;
+    animation: fadeIn 0.45s var(--ease) both;
+    animation-delay: 0.3s;
+}
+
+.btn-submit:hover,
+.btn-back:hover {
+    filter: brightness(1.1);
+}
+
+.btn-submit:active,
+.btn-back:active {
+    filter: brightness(0.92);
+    transform: scale(0.98);
+}
+
+/* ----------------------------------------------------------------- alertas */
+
+.alert {
+    padding: 13px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid transparent;
+    animation: fadeInUp 0.35s var(--ease) both;
+}
+
+.alert.hidden {
+    display: none;
+}
+
+.alert svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.alert.success {
+    background-color: var(--accent-soft);
+    color: var(--accent);
+    border-color: rgba(0, 149, 246, 0.3);
+}
+
+.alert.error {
+    background-color: var(--danger-soft);
+    color: var(--danger);
+    border-color: rgba(237, 73, 86, 0.3);
+}
+
+/* ------------------------------------------------------- foco por teclado */
+
+/* :focus-visible só aparece na navegação por teclado, então o mouse não
+   carrega o anel de foco — mas quem usa Tab enxerga onde está. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--accent-page);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .form-container,
+    .container {
+        padding: 28px 20px;
+    }
+}

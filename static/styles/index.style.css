@@ -1,0 +1,147 @@
+/* Página inicial. Depende de theme.css, carregado antes deste arquivo. */
+
+.app-container {
+    width: 100%;
+    max-width: 1040px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    margin: auto 0;
+}
+
+/* ----------------------------------------------------------------- header */
+
+.header {
+    text-align: center;
+    padding-top: 12px;
+    animation: fadeInUp 0.5s var(--ease) both;
+}
+
+.logo-badge {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    color: var(--text);
+}
+
+.logo-badge svg {
+    width: 28px;
+    height: 28px;
+}
+
+.logo {
+    font-size: clamp(1.7rem, 4.2vw, 2.1rem);
+    font-weight: 700;
+    letter-spacing: -0.6px;
+    margin-bottom: 8px;
+    color: var(--text);
+}
+
+.subtitle {
+    font-size: 1rem;
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+/* ------------------------------------------------------------------ cards */
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+}
+
+.card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 22px;
+    text-decoration: none;
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: transform 0.28s var(--ease), border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.28s var(--ease);
+    animation: fadeInUp 0.55s var(--ease) both;
+}
+
+.grid-container .card:nth-child(1) { animation-delay: 0.05s; }
+.grid-container .card:nth-child(2) { animation-delay: 0.1s; }
+.grid-container .card:nth-child(3) { animation-delay: 0.15s; }
+.grid-container .card:nth-child(4) { animation-delay: 0.2s; }
+
+.card:hover,
+.card:focus-visible {
+    border-color: var(--card-accent);
+    background-color: var(--surface-2);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+}
+
+.card:active {
+    transform: translateY(-1px) scale(0.99);
+}
+
+.card-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background-color: var(--card-accent-soft);
+    color: var(--card-accent);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 16px;
+    transition: transform 0.28s var(--ease);
+}
+
+.card-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.card:hover .card-icon {
+    transform: scale(1.08);
+}
+
+.card h3 {
+    font-size: 1.08rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.card p {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+}
+
+/* Azul para as três ações reversíveis; vermelho só para exclusão, a única
+   ação irreversível — sinalização de perigo, não decoração. */
+.card.action-create,
+.card.action-read,
+.card.action-update {
+    --card-accent: var(--accent);
+    --card-accent-soft: var(--accent-soft);
+}
+
+.card.action-delete {
+    --card-accent: var(--danger);
+    --card-accent-soft: var(--danger-soft);
+}
+
+/* ----------------------------------------------------------------- footer */
+
+.footer {
+    text-align: center;
+    font-size: 0.83rem;
+    color: var(--text-faint);
+    padding-bottom: 8px;
+    animation: fadeIn 0.6s var(--ease) both;
+    animation-delay: 0.3s;
+}

@@ -1,0 +1,8 @@
+.env
+
+hospital-teste
+hospital-teste.exe
+
+.DS_Store
+.idea/
+.vscode/

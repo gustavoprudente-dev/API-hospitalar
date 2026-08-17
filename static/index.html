@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="dark">
+    <title>Hospital Teste — Sistema de Gestão de Pacientes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles/theme.css">
+    <link rel="stylesheet" href="/static/styles/index.style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="logo-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+            </div>
+            <div class="logo">Hospital Teste</div>
+            <p class="subtitle">Sistema para Gerenciamento e Controle de Pacientes</p>
+        </header>
+
+        <main class="grid-container">
+            <a href="/static/forms/createPatient.html" class="card action-create">
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"></rect><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                </div>
+                <h3>Cadastrar Paciente</h3>
+                <p>Inserir novos pacientes com dados cadastrais e diagnóstico inicial no sistema.</p>
+            </a>
+
+            <a href="/static/forms/getPatient.html" class="card action-read">
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </div>
+                <h3>Buscar Paciente</h3>
+                <p>Localizar detalhes, diagnósticos e informações de contato usando o CPF.</p>
+            </a>
+
+            <a href="/static/forms/updatePatient.html" class="card action-update">
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg>
+                </div>
+                <h3>Atualizar Dados</h3>
+                <p>Modificar o nome, telefone ou histórico de diagnóstico de pacientes existentes.</p>
+            </a>
+
+            <a href="/static/forms/deletePatient.html" class="card action-delete">
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+                </div>
+                <h3>Remover Paciente</h3>
+                <p>Deletar permanentemente o registro de um paciente do sistema de saúde.</p>
+            </a>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Hospital Teste. Todos os direitos reservados. Projeto Modelo CRUD em GoLang.</p>
+        </footer>
+    </div>
+</body>
+</html>
