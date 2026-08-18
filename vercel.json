@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/static/index.html" },
+    { "source": "/criar", "destination": "/api/criar" },
+    { "source": "/buscar", "destination": "/api/buscar" },
+    { "source": "/atualizar", "destination": "/api/atualizar" },
+    { "source": "/deletar", "destination": "/api/deletar" }
+  ]
+}

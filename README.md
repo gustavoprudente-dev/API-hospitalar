@@ -54,11 +54,12 @@ DB_PORT=5432
 > informa exatamente quais faltam. Isso é intencional: subir com configuração
 > incompleta só adiaria o erro para a primeira operação do usuário.
 
-Variável opcional:
+Variáveis opcionais:
 
-| Variável   | Padrão | Efeito                          |
-| ---------- | ------ | ------------------------------- |
-| `APP_PORT` | `8080` | Porta HTTP em que o servidor escuta |
+| Variável      | Padrão    | Efeito                                                        |
+| ------------- | --------- | --------------------------------------------------------------- |
+| `APP_PORT`    | `8080`    | Porta HTTP em que o servidor escuta (só o `app/main.go` local)  |
+| `DB_SSLMODE`  | `disable` | Modo SSL da conexão com o Postgres. Bancos gerenciados (Neon, Supabase etc.) geralmente exigem `require` |
 
 ### 3. Iniciar o Banco de Dados com Docker
 
@@ -129,6 +130,69 @@ Erro ao conectar ao banco de dados: banco de dados inacessível em localhost:543
 
 ---
 
+## ☁️ Deploy no Vercel
+
+O `app/main.go` sobe um processo único e de longa duração — o oposto do modelo da
+Vercel, que executa cada rota como uma função serverless isolada. Por isso o
+deploy usa uma estrutura paralela em `api/`, que reaproveita os mesmos pacotes
+`app/handlers` e `app/utils`; o `app/main.go` continua servindo só para rodar
+localmente.
+
+### 1. Banco de dados gerenciado
+
+O Postgres do `docker-compose.yml` é só para desenvolvimento local. Em produção,
+use um provedor com **pooler de conexões** (ex.: [Neon](https://neon.tech) ou
+[Supabase](https://supabase.com)) — funções serverless abrem conexões de curta
+duração e concorrentes, e um Postgres sem pooler estoura o limite de conexões
+rapidamente. Depois de criar o banco, rode o `CREATE TABLE` do passo 4 acima
+nele.
+
+### 2. Variáveis de ambiente no projeto Vercel
+
+No painel do projeto (**Settings → Environment Variables**), cadastre:
+
+```text
+DB_USER=...
+DB_PASSWORD=...
+DB_NAME=...
+DB_HOST=...
+DB_PORT=5432
+DB_SSLMODE=require
+```
+
+O `.env` local não é lido em produção — essas variáveis substituem-no.
+
+### 3. Deploy
+
+Pela CLI, a partir da raiz do projeto:
+
+```bash
+npm install -g vercel
+vercel
+```
+
+Ou conectando o repositório Git direto pelo painel da Vercel — o build do Go é
+detectado automaticamente a partir da pasta `api/`, sem configuração adicional
+além do `vercel.json` já versionado.
+
+### O que muda em relação ao `app/main.go`
+
+- **Rotas.** Cada arquivo em `api/<rota>/index.go` é uma função independente
+  (`api/criar`, `api/buscar`, `api/atualizar`, `api/deletar`); o `vercel.json`
+  reescreve `/criar`, `/buscar`, `/atualizar` e `/deletar` para elas, e `/` para
+  `static/index.html`. Os arquivos estáticos em `static/` são servidos
+  diretamente pela CDN da Vercel, sem passar pelo Go.
+- **Conexão com o banco.** Não existe um `main` compartilhado para abrir o pool
+  uma única vez. `utils.GetPooledDB()` abre a conexão na primeira invocação de
+  cada função e a reaproveita enquanto a instância serverless estiver "quente" —
+  mas cada função (e cada instância) tem seu próprio pool, daí a exigência do
+  pooler no passo 1.
+- **Timeouts e porta.** Os timeouts de `http.Server` e a variável `APP_PORT` do
+  `main.go` não se aplicam; a Vercel controla o timeout de cada função (o plano
+  contratado define o limite).
+
+---
+
 ## 🔌 Rotas
 
 | Método | Rota         | Parâmetros                                              | Resposta                                                        |
@@ -169,7 +233,7 @@ servidor** antes de chegar ao banco:
 
 ```text
 app/
-  main.go                      # Abre o pool do banco, monta as rotas e sobe o servidor com timeouts
+  main.go                      # Abre o pool do banco, monta as rotas e sobe o servidor com timeouts (uso local)
   handlers/
     common.go                  # Redirecionamentos com status, detecção de CPF duplicado, máscara de CPF nos logs
     validation.go              # Validação server-side de todos os campos do formulário
@@ -179,10 +243,17 @@ app/
     deletePatientHandler.go    # POST /deletar
   utils/
     connectToDB.go             # Monta a DSN a partir do ambiente e abre o pool PostgreSQL
+    pooledDB.go                # Pool reaproveitado entre invocações "quentes" de cada função na Vercel
     createPatient.go           # INSERT
     getPatient.go              # SELECT + struct Patient
     updatePatient.go           # UPDATE
     deletePatient.go           # DELETE
+api/                           # Uma função serverless por rota, usada só no deploy na Vercel
+  criar/index.go                # POST /criar
+  buscar/index.go                # GET /buscar
+  atualizar/index.go             # POST /atualizar
+  deletar/index.go               # POST /deletar
+vercel.json                    # Reescreve /criar, /buscar, /atualizar, /deletar e / para as funções e estáticos
 static/
   index.html                   # Página inicial com os cards de atalho
   forms/
@@ -242,7 +313,9 @@ Este é um projeto acadêmico. Antes de qualquer uso real com dados de pacientes
 - **Sem autenticação e sem autorização.** Qualquer pessoa com acesso à porta pode
   ler, alterar e apagar todos os registros.
 - **Sem proteção contra CSRF** nos formulários de `/atualizar` e `/deletar`.
-- **`sslmode=disable`** — o tráfego até o banco não é criptografado.
+- **`sslmode=disable` por padrão** — o tráfego até o banco não é criptografado a
+  menos que `DB_SSLMODE` seja configurada (necessário em produção, ver
+  [Deploy no Vercel](#☁️-deploy-no-vercel)).
 - **CPF não é validado por dígito verificador**, apenas pela quantidade de dígitos.
   Isso é proposital, para não invalidar dados de teste como `12345678901`.
 - **Sem script de migração versionado.** A tabela é criada manualmente pelo SQL

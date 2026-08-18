@@ -43,6 +43,13 @@ func ConnectToDB() (*sql.DB, error) {
 		)
 	}
 
+	// sslmode tem padrão "disable" (Postgres local via Docker Compose); provedores
+	// gerenciados (Neon, Supabase, Railway etc.) exigem "require" em produção.
+	sslmode := os.Getenv("DB_SSLMODE")
+	if sslmode == "" {
+		sslmode = "disable"
+	}
+
 	// A DSN é montada via url.URL para que senhas com caracteres especiais
 	// (espaço, aspas, barra invertida) sejam escapadas corretamente.
 	dsn := url.URL{
@@ -50,7 +57,7 @@ func ConnectToDB() (*sql.DB, error) {
 		User:     url.UserPassword(values["DB_USER"], values["DB_PASSWORD"]),
 		Host:     net.JoinHostPort(values["DB_HOST"], values["DB_PORT"]),
 		Path:     values["DB_NAME"],
-		RawQuery: url.Values{"sslmode": {"disable"}}.Encode(),
+		RawQuery: url.Values{"sslmode": {sslmode}}.Encode(),
 	}
 
 	db, err := sql.Open("postgres", dsn.String())

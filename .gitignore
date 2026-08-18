@@ -7,4 +7,6 @@ hospital-teste.exe
 .idea/
 .vscode/
 
+.vercel/
+
 CLAUDE.md
