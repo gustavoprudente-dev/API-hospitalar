@@ -10,7 +10,6 @@ import (
 )
 
 func main() {
-	// O pool é aberto uma única vez e compartilhado por todos os handlers.
 	db, err := utils.ConnectToDB()
 	if err != nil {
 		log.Fatalf("Erro ao conectar ao banco de dados: %v", err)
@@ -23,8 +22,6 @@ func main() {
 	mux.Handle("/static/", http.StripPrefix("/static/", fileServer))
 
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		// "/" no ServeMux casa com qualquer caminho não registrado; sem esta
-		// checagem, uma URL inexistente devolveria a página inicial com 200.
 		if r.URL.Path != "/" {
 			http.NotFound(w, r)
 			return
@@ -42,8 +39,6 @@ func main() {
 		port = "8080"
 	}
 
-	// Os timeouts impedem que conexões lentas ou ociosas fiquem seguradas
-	// indefinidamente — http.ListenAndServe, sozinho, não define nenhum.
 	server := &http.Server{
 		Addr:              ":" + port,
 		Handler:           mux,

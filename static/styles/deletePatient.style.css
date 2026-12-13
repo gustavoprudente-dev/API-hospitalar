@@ -1,14 +1,8 @@
-/* Exclusão de paciente. Depende de theme.css, carregado antes deste arquivo.
-   Única tela que sobrescreve a cor de destaque: vermelho, por ser a única
-   ação irreversível do sistema. */
-
 :root {
     --accent-page: var(--danger);
     --accent-page-soft: var(--danger-soft);
 }
 
-/* A tarja de aviso deixa a irreversibilidade visível antes do clique, em vez
-   de depender só do texto do subtítulo. */
 .danger-notice {
     display: flex;
     gap: 12px;

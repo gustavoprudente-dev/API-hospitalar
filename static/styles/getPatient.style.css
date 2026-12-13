@@ -1,8 +1,3 @@
-/* Busca de paciente e ficha de resultado.
-   Depende de theme.css, carregado antes deste arquivo. Sem override de cor:
-   o azul já é o --accent-page padrão do tema. */
-
-/* A ficha é mais larga que os formulários porque exibe dados lado a lado. */
 .container {
     max-width: 620px;
 }
@@ -13,8 +8,6 @@
     border-radius: var(--radius-sm);
     padding: 22px;
     margin-bottom: 22px;
-    /* Rótulo em cima e valor embaixo: o layout anterior empurrava o valor para
-       uma coluna estreita à direita, quebrando nomes e diagnósticos longos. */
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
     gap: 4px 24px;
@@ -31,7 +24,6 @@
     min-width: 0;
 }
 
-/* Diagnóstico costuma ser o campo mais longo, então ocupa a linha inteira. */
 .field.wide {
     grid-column: 1 / -1;
 }
@@ -51,7 +43,6 @@
     overflow-wrap: anywhere;
 }
 
-/* O nome do paciente é o dado que se procura primeiro na ficha. */
 .field.highlight .value {
     font-size: 1.1rem;
     font-weight: 600;

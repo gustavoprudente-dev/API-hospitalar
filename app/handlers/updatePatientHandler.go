@@ -8,9 +8,6 @@ import (
 	"net/http"
 )
 
-// UpdatePatientHandler recebe POST /atualizar e altera nome, telefone e
-// diagnóstico do paciente identificado pelo CPF. CPF e data de nascimento não
-// são editáveis: o CPF é a chave de busca e a data é um dado imutável.
 func UpdatePatientHandler(db *sql.DB) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost {
@@ -49,7 +46,6 @@ func UpdatePatientHandler(db *sql.DB) http.HandlerFunc {
 		}
 
 		if err := utils.UpdatePatient(db, cpf, fullName, phone, diagnosis); err != nil {
-			// UpdatePatient devolve ErrNoRows quando nenhuma linha foi afetada.
 			if errors.Is(err, sql.ErrNoRows) {
 				redirectWithStatus(w, r, updateFormPath, "error", "Nenhum paciente cadastrado com este CPF.")
 				return

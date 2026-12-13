@@ -1,16 +1,5 @@
-/* ==========================================================================
-   forms.js — comportamento compartilhado pelos formulários.
-   Substitui os quatro blocos <script> que estavam duplicados nas páginas.
-
-   A validação aqui é conveniência: ela evita uma ida ao servidor para erros
-   óbvios, mas não é garantia de nada. Quem envia a requisição fora do
-   navegador ignora todo este arquivo — por isso o servidor revalida tudo.
-   ========================================================================== */
-
 (function () {
     'use strict';
-
-    /* ------------------------------------------------------------- alertas */
 
     var ICONES_ALERTA = {
         success: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>',
@@ -34,8 +23,6 @@
 
         var chave = status === 'success' ? 'success' : 'error';
 
-        // URLSearchParams.get() já devolve o valor decodificado. Decodificar de
-        // novo quebraria qualquer mensagem contendo '%'.
         texto.textContent = msg;
         if (!caixa.querySelector('svg')) {
             texto.insertAdjacentHTML('beforebegin', ICONES_ALERTA[chave]);
@@ -43,14 +30,10 @@
         caixa.classList.remove('hidden');
         caixa.classList.add(chave);
 
-        // Limpa a query da barra de endereço para que um F5 não repita o banner
-        // de uma operação que já terminou.
         if (window.history.replaceState) {
             window.history.replaceState({}, '', window.location.pathname);
         }
     }
-
-    /* -------------------------------------------------------------- máscaras */
 
     function apenasDigitos(valor, maximo) {
         return valor.replace(/\D/g, '').slice(0, maximo);
@@ -86,16 +69,10 @@
 
     function aplicarMascara(campo, formatador) {
         campo.addEventListener('input', function () {
-            // A digitação é quase sempre no fim do campo, então reescrever o
-            // valor inteiro não atrapalha o cursor no uso normal.
             campo.value = formatador(campo.value);
         });
     }
 
-    /* ------------------------------------------------------------ validação */
-
-    // As mensagens repetem as do servidor para que o usuário veja sempre o
-    // mesmo texto, tenha o erro sido pego aqui ou no back-end.
     function erroDoCampo(campo) {
         var valor = campo.value.trim();
 
@@ -150,8 +127,6 @@
         return true;
     }
 
-    /* ------------------------------------------------------------ inicialização */
-
     function iniciar() {
         mostrarAlerta();
 
@@ -166,12 +141,9 @@
         var campos = document.querySelectorAll('.form-group input, .form-group textarea');
 
         campos.forEach(function (campo) {
-            // Só valida ao sair do campo; avisar durante a digitação acusaria
-            // erro antes de a pessoa terminar de preencher.
             campo.addEventListener('blur', function () {
                 marcarCampo(campo);
             });
-            // Uma vez marcado como inválido, o campo se corrige em tempo real.
             campo.addEventListener('input', function () {
                 var grupo = campo.closest('.form-group');
                 if (grupo && grupo.classList.contains('invalid')) {
@@ -186,9 +158,6 @@
         }
 
         form.addEventListener('submit', function (evento) {
-            // O formulário de exclusão tem um confirm() no atributo onsubmit,
-            // que roda antes deste listener. Se o usuário cancelou, não há o
-            // que validar.
             if (evento.defaultPrevented) {
                 return;
             }

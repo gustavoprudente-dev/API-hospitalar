@@ -1,5 +1,3 @@
-/* Página inicial. Depende de theme.css, carregado antes deste arquivo. */
-
 .app-container {
     width: 100%;
     max-width: 1040px;
@@ -8,8 +6,6 @@
     gap: 40px;
     margin: auto 0;
 }
-
-/* ----------------------------------------------------------------- header */
 
 .header {
     text-align: center;
@@ -48,8 +44,6 @@
     color: var(--text-muted);
     font-weight: 400;
 }
-
-/* ------------------------------------------------------------------ cards */
 
 .grid-container {
     display: grid;
@@ -121,8 +115,6 @@
     color: var(--text-muted);
 }
 
-/* Azul para as três ações reversíveis; vermelho só para exclusão, a única
-   ação irreversível — sinalização de perigo, não decoração. */
 .card.action-create,
 .card.action-read,
 .card.action-update {
@@ -134,8 +126,6 @@
     --card-accent: var(--danger);
     --card-accent-soft: var(--danger-soft);
 }
-
-/* ----------------------------------------------------------------- footer */
 
 .footer {
     text-align: center;

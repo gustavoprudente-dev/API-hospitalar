@@ -9,11 +9,6 @@ import (
 	"net/http"
 )
 
-// patientTemplate renderiza a ficha do paciente. É html/template, e não
-// fmt.Fprintf: os dados vêm do banco e podem conter marcação (um paciente
-// cadastrado com nome "<script>…</script>" executaria o script em quem o
-// buscasse). O html/template escapa cada campo de acordo com o contexto.
-// O template é compilado uma única vez, na carga do pacote.
 var patientTemplate = template.Must(template.New("patient").Funcs(template.FuncMap{
 	"formatCPF": formatCPF,
 	"ouTraco":   ouTraco,
@@ -62,7 +57,6 @@ var patientTemplate = template.Must(template.New("patient").Funcs(template.FuncM
 </body>
 </html>`))
 
-// GetPatientHandler recebe GET /buscar?cpf=... e renderiza a ficha do paciente.
 func GetPatientHandler(db *sql.DB) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodGet {
@@ -84,8 +78,6 @@ func GetPatientHandler(db *sql.DB) http.HandlerFunc {
 
 		patient, err := utils.GetPatient(db, cpf)
 		if err != nil {
-			// Só dizemos "não encontrado" quando a consulta de fato não
-			// retornou linhas; falha de banco é erro interno, não ausência.
 			if errors.Is(err, sql.ErrNoRows) {
 				redirectWithStatus(w, r, getFormPath, "error", "Nenhum paciente cadastrado com este CPF.")
 				return
@@ -97,7 +89,6 @@ func GetPatientHandler(db *sql.DB) http.HandlerFunc {
 
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		if err := patientTemplate.Execute(w, patient); err != nil {
-			// O status já foi enviado neste ponto; resta registrar a falha.
 			log.Printf("buscar: erro ao renderizar a ficha do paciente: %v", err)
 		}
 	}

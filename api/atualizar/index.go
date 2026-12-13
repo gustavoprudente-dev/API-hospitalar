@@ -1,4 +1,3 @@
-// Ponto de entrada da função serverless da Vercel para POST /atualizar.
 package handler
 
 import (

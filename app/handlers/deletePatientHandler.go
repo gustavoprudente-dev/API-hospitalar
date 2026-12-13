@@ -8,7 +8,6 @@ import (
 	"net/http"
 )
 
-// DeletePatientHandler recebe POST /deletar e remove o paciente do CPF informado.
 func DeletePatientHandler(db *sql.DB) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost {
@@ -29,7 +28,6 @@ func DeletePatientHandler(db *sql.DB) http.HandlerFunc {
 		}
 
 		if err := utils.DeletePatient(db, cpf); err != nil {
-			// DeletePatient devolve ErrNoRows quando nenhuma linha foi removida.
 			if errors.Is(err, sql.ErrNoRows) {
 				redirectWithStatus(w, r, deleteFormPath, "error", "Nenhum paciente cadastrado com este CPF.")
 				return

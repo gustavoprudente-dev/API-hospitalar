@@ -13,14 +13,7 @@ import (
 	_ "github.com/lib/pq"
 )
 
-// ConnectToDB abre o pool de conexões com o PostgreSQL.
-//
-// Deve ser chamada uma única vez, na inicialização do servidor: *sql.DB já é um
-// pool seguro para uso concorrente e reaproveita as conexões automaticamente.
-// Abrir (e fechar) um *sql.DB por requisição desperdiça um handshake TCP inteiro
-// a cada acesso e esgota as conexões do banco sob carga.
 func ConnectToDB() (*sql.DB, error) {
-	// Ausência do .env não é erro: em produção as variáveis vêm do ambiente.
 	if err := godotenv.Load(); err != nil && !os.IsNotExist(err) {
 		return nil, fmt.Errorf("erro ao ler o arquivo .env: %w", err)
 	}
@@ -43,15 +36,11 @@ func ConnectToDB() (*sql.DB, error) {
 		)
 	}
 
-	// sslmode tem padrão "disable" (Postgres local via Docker Compose); provedores
-	// gerenciados (Neon, Supabase, Railway etc.) exigem "require" em produção.
 	sslmode := os.Getenv("DB_SSLMODE")
 	if sslmode == "" {
 		sslmode = "disable"
 	}
 
-	// A DSN é montada via url.URL para que senhas com caracteres especiais
-	// (espaço, aspas, barra invertida) sejam escapadas corretamente.
 	dsn := url.URL{
 		Scheme:   "postgres",
 		User:     url.UserPassword(values["DB_USER"], values["DB_PASSWORD"]),

@@ -7,8 +7,6 @@ import (
 	"net/http"
 )
 
-// CreatePatientHandler recebe POST /criar e insere um novo paciente.
-// Recebe o pool de conexões já aberto na inicialização do servidor.
 func CreatePatientHandler(db *sql.DB) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodPost {
@@ -53,8 +51,6 @@ func CreatePatientHandler(db *sql.DB) http.HandlerFunc {
 		}
 
 		if err := utils.CreatePatient(db, fullName, cpf, birthDate, phone, diagnosis); err != nil {
-			// Só afirmamos "CPF já existe" quando o banco realmente reportou
-			// violação de UNIQUE; qualquer outra falha é interna.
 			if isUniqueViolation(err) {
 				redirectWithStatus(w, r, createFormPath, "error", "Já existe um paciente cadastrado com este CPF.")
 				return
